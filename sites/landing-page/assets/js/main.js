@@ -109,14 +109,14 @@
         {
             id: "peercalls",
             category: "technology",
-            title: "Peer Calls",
+            title: "Peera Callada",
             status: "Bereit",
             description: "WebRTC-Videoanrufe direkt von Browser zu Browser — ohne Konto und ohne zentrale Medienübertragung.",
             meta: "Anrufen · Teilen · P2P · Apache-2.0",
             accent: "#4da3ff",
             accentRgb: "77, 163, 255",
             href: appUrl.peercalls,
-            repo: "https://github.com/GitMinIT/peer-calls",
+            repo: "https://github.com/GitMinIT/peera-callada",
             action: "Aktivität starten",
             implemented: true
         }

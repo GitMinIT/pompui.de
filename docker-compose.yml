@@ -41,29 +41,29 @@ services:
       - web-network
     restart: always
 
-  pompui-peercalls:
-    # Peer Calls (WebRTC video calls, Apache-2.0) lives in our fork
-    # (github.com/GitMinIT/peer-calls, branch feature/pompui-dark-theme),
-    # cloned as a SIBLING of this repo at ../PeerCalls (see AGENTS.md).
+  pompui-peera-callada:
+    # Peera Callada (WebRTC video calls, Apache-2.0) lives in our fork
+    # (github.com/GitMinIT/peera-callada, branch feature/pompui-dark-theme),
+    # cloned as a SIBLING of this repo at ../peera-callada (see AGENTS.md).
     # The upstream multi-stage Dockerfile builds the React frontend
     # (webpack) and the Go server into a single static binary (FROM scratch)
     # that serves HTTP + WebSocket signalling on port 3000; media flows
     # peer-to-peer, not via this container. Mesh mode + in-memory store by
     # default, so no Redis needed.
-    build: ../PeerCalls
-    container_name: pompui-peercalls
+    build: ../peera-callada
+    container_name: pompui-peera-callada
     environment:
       # Use our own STUN/TURN server (pompui-coturn) instead of the default
       # public Google/Twilio STUN servers — no client IP is ever sent to a
       # third country (see datenschutz.html §12/§14). TURN REST auth: the
       # server mints 24h HMAC credentials from the shared secret
-      # (PEERCALLS_ICE_SERVER_SECRET, from .env / COTURN_SECRET).
+      # (PEERACALLADA_ICE_SERVER_SECRET, from .env / COTURN_SECRET).
       # Production ICE URLs (turn.pompui.de); the homegate-testing override
       # points these at the LAN IP.
-      - PEERCALLS_ICE_SERVER_URLS=stun:turn.pompui.de:3478,turn:turn.pompui.de:3478?transport=udp,turn:turn.pompui.de:3478?transport=tcp
-      - PEERCALLS_ICE_SERVER_AUTH_TYPE=secret
-      - PEERCALLS_ICE_SERVER_USERNAME=peercalls
-      - PEERCALLS_ICE_SERVER_SECRET=${COTURN_SECRET}
+      - PEERACALLADA_ICE_SERVER_URLS=stun:turn.pompui.de:3478,turn:turn.pompui.de:3478?transport=udp,turn:turn.pompui.de:3478?transport=tcp
+      - PEERACALLADA_ICE_SERVER_AUTH_TYPE=secret
+      - PEERACALLADA_ICE_SERVER_USERNAME=peera-callada
+      - PEERACALLADA_ICE_SERVER_SECRET=${COTURN_SECRET}
     # scratch image has no /etc/passwd — run as numeric non-root uid
     # (port 3000 is unprivileged, so no caps are needed)
     user: "65534:65534"

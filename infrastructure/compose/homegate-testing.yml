@@ -65,7 +65,7 @@ services:
     networks: !override
       - pompui-network
 
-  pompui-peercalls:
+  pompui-peera-callada:
     ports: !override
       - "6023:3000"
     networks: !override
@@ -73,10 +73,10 @@ services:
     # locally the ICE servers are addressed by LAN IP (no DNS for turn.pompui.de
     # inside the LAN, no hairpin NAT); same TURN REST secret from .env
     environment: !override
-      - PEERCALLS_ICE_SERVER_URLS=stun:192.168.178.60:3478,turn:192.168.178.60:3478?transport=udp,turn:192.168.178.60:3478?transport=tcp
-      - PEERCALLS_ICE_SERVER_AUTH_TYPE=secret
-      - PEERCALLS_ICE_SERVER_USERNAME=peercalls
-      - PEERCALLS_ICE_SERVER_SECRET=${COTURN_SECRET}
+      - PEERACALLADA_ICE_SERVER_URLS=stun:192.168.178.60:3478,turn:192.168.178.60:3478?transport=udp,turn:192.168.178.60:3478?transport=tcp
+      - PEERACALLADA_ICE_SERVER_AUTH_TYPE=secret
+      - PEERACALLADA_ICE_SERVER_USERNAME=peera-callada
+      - PEERACALLADA_ICE_SERVER_SECRET=${COTURN_SECRET}
 
   pompui-coturn:
     # ports from the main compose file stay published (3478 + relay range);
