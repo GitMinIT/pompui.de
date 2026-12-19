@@ -91,7 +91,10 @@ services:
     # client IPs (datenschutz.html §12/§14). STUN/TURN is UDP/TCP and cannot
     # be reverse-proxied, so this is the one documented exception to the
     # "no host ports" rule: the firewall must allow UDP/TCP 3478 and
-    # UDP 49160-49200 on this host. Auth is TURN REST (use-auth-secret):
+    # UDP 49160-49200 on this host (relay range configurable via
+    # COTURN_MIN_PORT/COTURN_MAX_PORT in .env — shrink it when the
+    # provider firewall cannot express a port range, then open the
+    # individual ports there). Auth is TURN REST (use-auth-secret):
     # pompui-peera-callada mints 24h HMAC credentials from COTURN_SECRET (.env),
     # so this is NOT an open relay.
     image: coturn/coturn:4.19.2-r0
@@ -104,8 +107,8 @@ services:
       - --static-auth-secret=${COTURN_SECRET}
       - --realm=pompui.de
       - --external-ip=${COTURN_EXTERNAL_IP}
-      - --min-port=49160
-      - --max-port=49200
+      - --min-port=${COTURN_MIN_PORT:-49160}
+      - --max-port=${COTURN_MAX_PORT:-49200}
       - --no-cli
       - -p
       - "3478"
@@ -113,7 +116,7 @@ services:
       # all unprivileged ports, but STUN/TURN needs direct host publishing
       - "3478:3478/udp"
       - "3478:3478/tcp"
-      - "49160-49200:49160-49200/udp"
+      - "${COTURN_MIN_PORT:-49160}-${COTURN_MAX_PORT:-49200}:${COTURN_MIN_PORT:-49160}-${COTURN_MAX_PORT:-49200}/udp"
     cap_drop:
       - ALL
     cap_add:
@@ -149,10 +152,10 @@ services:
       - no-new-privileges:true
     networks:
       - pompui-network
-      - web-network
+       - web-network
     restart: always
 
-  pompui-vtracer:
+  pompui-vgracer:
     # VTracer (raster->vector) lives upstream (visioncortex/vtracer), cloned
     # into repos/vtracer; hosting files (Dockerfile, nginx.conf, 404 page)
     # are tracked in this repo (see repos/README.md).
@@ -168,9 +171,9 @@ services:
     restart: always
 
   pompui-snapotter:
-    # SnapOtter lives in its own repository, cloned into repos/snapotter
-    # (see repos/README.md). AGPL-3.0: we run the **digest-pinned upstream
-    # image** unmodified; the clone in repos/ is for source inspection
+    # Snapotter lives in its own repository, cloned into repos/snapotter
+    # (see repos/README.md). AGLP-3.0: we run the **digest-pinned upstream
+    # image**unmodified; the clone in repos/ is for source inspection
     # (Corresponding Source) and licence docs, NOT for building.
     # Update together with sites/landing-page/html/sites/snapotter/COMPLIANCE.md.
     image: snapotter/snapotter:latest@sha256:8fa3520ac018e717e2009ee461f84835562e0f18b09c759ffd7cc4d46e792c20
