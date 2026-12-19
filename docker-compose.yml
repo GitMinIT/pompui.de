@@ -86,13 +86,13 @@ services:
     restart: always
 
   pompui-coturn:
-    # STUN/TURN server for Peer Calls (coturn, MIT) — replaces the default
+    # STUN/TURN server for Peera Callada (coturn, MIT) — replaces the default
     # public Google/Twilio STUN servers, so no third-country transfer of
     # client IPs (datenschutz.html §12/§14). STUN/TURN is UDP/TCP and cannot
     # be reverse-proxied, so this is the one documented exception to the
     # "no host ports" rule: the firewall must allow UDP/TCP 3478 and
     # UDP 49160-49200 on this host. Auth is TURN REST (use-auth-secret):
-    # pompui-peercalls mints 24h HMAC credentials from COTURN_SECRET (.env),
+    # pompui-peera-callada mints 24h HMAC credentials from COTURN_SECRET (.env),
     # so this is NOT an open relay.
     image: coturn/coturn:4.19.2-r0
     container_name: pompui-coturn
